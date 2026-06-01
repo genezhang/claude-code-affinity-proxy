@@ -1,0 +1,9 @@
+# compiled binary (this repo's name) and common build outputs
+/claude-code-affinity-proxy
+*.exe
+/dist/
+/out/
+
+# local secrets / env
+.env
+*.local
