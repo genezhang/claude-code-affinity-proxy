@@ -55,6 +55,21 @@ UPSTREAM_BEARER_TOKEN=fw_your_fireworks_key \
 | `LISTEN_ADDR` | `:8787` | Address to listen on |
 | `UPSTREAM_BEARER_TOKEN` | _(unset)_ | If set, sent as `Authorization: Bearer …` and the client's `x-api-key` is dropped — keeps the upstream key server-side |
 
+### Authentication
+
+Auth **passes through by default** — you usually don't need `UPSTREAM_BEARER_TOKEN`. Claude
+Code sends whichever header matches your env var, and the proxy forwards it unchanged:
+
+| Your env var | Header Claude Code sends |
+|---|---|
+| `ANTHROPIC_API_KEY` | `x-api-key: <value>` |
+| `ANTHROPIC_AUTH_TOKEN` | `Authorization: Bearer <value>` |
+
+If pointing Claude Code straight at the upstream already authenticates, it will authenticate
+through the proxy too — leave `UPSTREAM_BEARER_TOKEN` unset. Set it only to centralize the
+upstream key in the proxy instead of in each client's environment (it then overrides
+`Authorization` and removes the client's `x-api-key`).
+
 ## Point Claude Code at it
 
 ```bash
